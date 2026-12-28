@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}404 — signal lost · {{ site.title }}{% endblock %}
+{% block body_class %}not-found{% endblock %}
+{% block content %}
+<section class="lost">
+  <p class="kicker kicker--alert">Error 404 · no contact on this bearing</p>
+  <h1 class="lost__code" aria-label="404">4<span>0</span>4</h1>
+  <p class="lost__line">These aren't the pages you're looking for.</p>
+  <p class="lost__lede">Nothing lives at this address. The link may be stale, or the page drifted out past the Ring Gate.
+  Try the <a href="{{ url_for('/archive/') }}">ship's log</a>, <a href="{{ url_for('/search/') }}">search</a>,
+  or head back to the <a href="{{ url_for('/') }}">front page</a>.</p>
+</section>
+{% endblock %}

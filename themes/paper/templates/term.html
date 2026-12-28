@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import post_entry %}
+{% block title %}#{{ term.name }} · {{ site.title }}{% endblock %}
+{% block body_class %}term{% endblock %}
+{% block content %}
+<header class="page-head">
+  <p class="kicker"><a href="{{ url_for(taxonomy.url) }}">← {{ taxonomy.label }}</a></p>
+  <h1 class="page-head__title">#{{ term.name }}</h1>
+  <p class="page-head__lede">{{ term.count }} {{ "article" if term.count == 1 else "articles" }} tagged with #{{ term.name }}.</p>
+</header>
+<section class="feed">
+  {% for post in term.posts %}{{ post_entry(post) }}{% endfor %}
+</section>
+{% endblock %}

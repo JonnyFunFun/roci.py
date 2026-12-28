@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}404 — Page Not Found · {{ site.title }}{% endblock %}
+{% block body_class %}not-found{% endblock %}
+{% block content %}
+<section class="error-page">
+  <p class="error-page__code">404</p>
+  <h1 class="error-page__title">Page not found</h1>
+  <p class="error-page__lede">The page you are looking for doesn't exist, may have moved, or is temporarily unavailable.</p>
+  <p class="error-page__actions">
+    <a class="btn" href="{{ url_for('/') }}">Return Home</a>
+    <a class="btn" href="{{ url_for('/archive/') }}">Browse Archive</a>
+    <a class="btn" href="{{ url_for('/search/') }}">Search Site</a>
+  </p>
+</section>
+{% endblock %}

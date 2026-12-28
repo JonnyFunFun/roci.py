@@ -1,0 +1,6 @@
+Jinja2>=3.1
+markdown-it-py>=3.0
+Pygments>=2.14
+PyYAML>=6.0
+# Optional: only needed to regenerate static/img/ via tools/make_images.py
+# Pillow>=10

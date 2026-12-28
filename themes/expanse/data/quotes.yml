@@ -1,0 +1,14 @@
+# One of these shows in the footer of each page (picked by URL, so builds stay reproducible).
+- { text: "Doors and corners, kid. That's where they get you.", who: "Detective Miller", from: "The Expanse" }
+- { text: "Remember the Cant.", who: "Every Belter, ever", from: "The Expanse" }
+- { text: "It's a legitimate salvage.", who: "The crew of the Rocinante", from: "The Expanse" }
+- { text: "Oye, beltalowda!", who: "Belter greeting", from: "The Expanse" }
+- { text: "Make it so.", who: "Jean-Luc Picard", from: "Star Trek: TNG" }
+- { text: "Like a couple of donkey balls.", who: "Alex Kamal", from: "The Expanse" }
+- { text: "Things are only impossible until they're not.", who: "Jean-Luc Picard", from: "Star Trek: TNG" }
+- { text: "Highly illogical.", who: "Spock", from: "Star Trek" }
+- { text: "I'm a doctor, not a DevOps engineer.", who: "McCoy, probably", from: "Star Trek (loosely)" }
+- { text: "Do. Or do not. There is no try.", who: "Yoda", from: "The Empire Strikes Back" }
+- { text: "Never tell me the odds.", who: "Han Solo", from: "The Empire Strikes Back" }
+- { text: "I have a bad feeling about this.", who: "Pretty much everyone", from: "Star Wars" }
+- { text: "It's a trap!", who: "Admiral Ackbar", from: "Return of the Jedi" }

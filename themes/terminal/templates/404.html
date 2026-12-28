@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}404 - ERR_FILE_NOT_FOUND · {{ site.title }}{% endblock %}
+{% block body_class %}not-found{% endblock %}
+{% block content %}
+<section class="term-error-page">
+  <div class="term-prompt-line">
+    <span class="term-prompt-user">user@roci</span>:<span class="term-prompt-dir">~</span><span class="term-prompt-sym">$</span> <span class="term-prompt-cmd">access --path "{{ url }}"</span>
+  </div>
+  <p class="term-error-code">404: ERROR_FILE_NOT_FOUND</p>
+  <h1 class="term-error-title">&gt; No route or target file exists at this address.</h1>
+  <p class="term-error-lede">The requested resource could not be located in the current tree. It may have been unlinked or moved.</p>
+  <div class="term-error-actions">
+    <p>// SUGGESTED_COMMANDS:</p>
+    <a class="term-btn" href="{{ url_for('/') }}">&gt; cd / (home)</a>
+    <a class="term-btn" href="{{ url_for('/archive/') }}">&gt; ls /archive/</a>
+    <a class="term-btn" href="{{ url_for('/search/') }}">&gt; find / -name</a>
+  </div>
+</section>
+{% endblock %}

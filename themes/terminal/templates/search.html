@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Search [find /] · {{ site.title }}{% endblock %}
+{% block body_class %}search{% endblock %}
+{% block content %}
+<header class="term-page-head">
+  <div class="term-prompt-line">
+    <span class="term-prompt-user">user@roci</span>:<span class="term-prompt-dir">~</span><span class="term-prompt-sym">$</span> <span class="term-prompt-cmd">find . -type f -name "*query*"</span>
+  </div>
+  <h1 class="term-page-head__title">SEARCH_INDEX</h1>
+  <p class="term-page-head__lede">Live search over documents index. Hotkey: <kbd>/</kbd>.</p>
+</header>
+<form class="term-search-form" role="search" onsubmit="return false">
+  <label class="visually-hidden" for="q">Query index</label>
+  <div class="term-input-wrap">
+    <span class="term-input-prompt">&gt; QUERY:</span>
+    <input id="q" name="q" type="search" placeholder="enter search terms..." autocomplete="off" spellcheck="false" autofocus
+           data-index="{{ url_for(site.search.path) }}">
+  </div>
+</form>
+<p class="term-search-status" id="search-status" aria-live="polite"></p>
+<div class="term-feed" id="search-results"></div>
+<noscript><p class="empty">&gt; Error: JavaScript runtime missing for client-side search. View <a href="{{ url_for('/archive/') }}">/archive/</a> instead.</p></noscript>
+{% endblock %}
+{% block scripts %}<script src="{{ asset_url('assets/js/search.js') }}" defer></script>{% endblock %}

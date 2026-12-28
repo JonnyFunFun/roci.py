@@ -1,0 +1,98 @@
+name: Documentation
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - '.github/scripts/**'
+      - '.github/workflows/documentation.yml'
+      - 'requirements.txt'
+  push:
+    paths:
+      - 'docs/**'
+      - '.github/scripts/**'
+      - '.github/workflows/documentation.yml'
+      - 'requirements.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: documentation-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: python -m pip install -r requirements.txt 'packaging>=24.0'
+      - name: Test wiki builder
+        run: python -m unittest discover -s .github/scripts -p 'test_*.py'
+      - name: Build and validate wiki pages
+        run: python .github/scripts/build_wiki.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wiki
+          path: .roci/wiki/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: >-
+      github.event_name != 'pull_request' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wiki
+          path: ${{ runner.temp }}/wiki-build
+      - name: Publish to the project wiki
+        env:
+          WIKI_TOKEN: ${{ secrets.WIKI_TOKEN }}
+          WIKI_SERVER: ${{ github.server_url }}
+          WIKI_REPOSITORY: ${{ github.repository }}
+          WIKI_SOURCE_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$WIKI_TOKEN" ]]; then
+            echo '::warning::Wiki publishing skipped. Configure WIKI_TOKEN and initialize the wiki; see .github/CI.md.'
+            exit 0
+          fi
+          askpass="$RUNNER_TEMP/wiki-askpass.sh"
+          cat > "$askpass" <<'SCRIPT'
+          #!/usr/bin/env bash
+          case "$1" in
+            *Username*) echo x-access-token ;;
+            *Password*) echo "$WIKI_TOKEN" ;;
+          esac
+          SCRIPT
+          chmod 700 "$askpass"
+          trap 'rm -f "$askpass"' EXIT
+          export GIT_ASKPASS="$askpass"
+          export GIT_TERMINAL_PROMPT=0
+          wiki_checkout="$RUNNER_TEMP/wiki-checkout"
+          if ! git clone --depth 1 "$WIKI_SERVER/$WIKI_REPOSITORY.wiki.git" "$wiki_checkout"; then
+            echo '::error::Cannot clone wiki. Create its first page and check WIKI_TOKEN permissions; see .github/CI.md.'
+            exit 1
+          fi
+          rsync -a --delete --exclude='.git/' "$RUNNER_TEMP/wiki-build/" "$wiki_checkout/"
+          cd "$wiki_checkout"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --all
+          if git diff --cached --quiet; then
+            echo 'Wiki is already up to date.'
+            exit 0
+          fi
+          git commit -m "Update documentation from $WIKI_SOURCE_SHA"
+          git push origin HEAD

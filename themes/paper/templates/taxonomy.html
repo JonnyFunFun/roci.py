@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ taxonomy.label }} · {{ site.title }}{% endblock %}
+{% block body_class %}taxonomy{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1 class="page-head__title">{{ taxonomy.label }}</h1>
+  <p class="page-head__lede">{{ taxonomy.terms | length }} {{ taxonomy.label | lower }} indexed across all articles.</p>
+</header>
+<ul class="term-list">
+  {% for term in taxonomy.by_count if term.count %}
+  <li class="term-item">
+    <a class="term-item__link" href="{{ url_for(term.url) }}">
+      <span class="term-item__name">#{{ term.name }}</span>
+      <span class="term-item__count">{{ term.count }}</span>
+    </a>
+  </li>
+  {% else %}
+  <li class="empty">No {{ taxonomy.label | lower }} found.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

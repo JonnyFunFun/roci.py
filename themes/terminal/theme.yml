@@ -1,0 +1,16 @@
+# Defaults supplied by the Terminal theme. site.yml overrides any of these.
+highlight_style: monokai
+
+alerts:
+  note: "[INFO]"
+  tip: "[HINT]"
+  important: "[CRITICAL]"
+  warning: "[WARN]"
+  caution: "[ALERT]"
+
+special_pages:
+  /archive/: archive.html
+  /search/: search.html
+  /404.html: 404.html
+
+fonts_url: https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap

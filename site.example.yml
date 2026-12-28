@@ -1,0 +1,82 @@
+title: "The Rocinante Log"
+tagline: "Legitimate salvage in the belt"
+description: "Dispatches and logs from the crew."
+url: "https://example.com"
+base_path: ""                     # Sub-path if hosted in a folder (e.g. /blog)
+language: "en"
+timezone: "UTC"
+theme: "expanse"
+
+# Directory names
+content_dir: "content"
+posts_dir: "posts"
+static_dir: "static"
+data_dir: "data"
+templates_dir: "templates"
+output_dir: "_site"
+
+# Permalinks
+permalinks:
+  post: "/posts/{year}/{month}/{slug}/"
+  page: "/{path}/"
+
+# Pagination
+pagination:
+  per_page: 8
+  path: "/page/{n}/"
+
+# Reading & Syntax Highlighting
+words_per_minute: 230
+summary_length: 280
+excerpt_separator: "<!--more-->"
+highlight_style: "github-dark"     # Pygments style, or "none"
+
+# Taxonomies
+taxonomies:
+  tags:
+    label: "Tags"
+    path: "/tags/"
+
+# Machine-readable feeds
+feed:
+  path: "/feed.xml"
+  limit: 20
+  full_content: true
+
+sitemap: true
+
+search:
+  path: "/search.json"
+  text_length: 4000
+
+author:
+  name: "James Holden"
+  email: "holden@rocinante.ship"
+
+nav:
+  - title: "Home"
+    url: "/"
+  - title: "About"
+    url: "/about/"
+  - title: "Archive"
+    url: "/archive/"
+
+# Deployment targets
+deploy:
+  default: ["production"]
+  targets:
+    production:
+      description: Deploy to production server
+      command: rsync -avz --delete {output}/ user@server:/var/www/site/
+    s3:
+      description: S3 bucket (+ CloudFront, if you like)
+      command: aws s3 sync {output}/ s3://some-bucket-name --delete
+    netlify:
+      command: netlify deploy --prod --dir {output}
+    cloudflare:
+      command: npx wrangler pages deploy {output} --project-name some-project-name
+    gh-pages-project:
+      description: GitHub Pages project site
+      url: https://example.github.io
+      base_path: /some-base-path
+      command: npx gh-pages --dist {output} --dotfiles

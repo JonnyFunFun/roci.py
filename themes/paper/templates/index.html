@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import post_entry, section_label %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+{% if paginator.page == 1 %}
+<section class="intro" aria-labelledby="intro-title">
+  <h1 id="intro-title" class="intro__title">{{ site.title }}</h1>
+  {% if site.description %}
+  <p class="intro__lede">{{ site.description }}</p>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="feed" aria-labelledby="feed-label">
+  <div id="feed-label">
+    {{ section_label("Articles" if paginator.page == 1 else "Articles (Page " ~ paginator.page ~ ")", "Page " ~ paginator.page ~ " of " ~ paginator.total_pages if paginator.total_pages > 1 else "") }}
+  </div>
+  {% for post in paginator.posts %}
+    {{ post_entry(post) }}
+  {% else %}
+    <p class="empty">No articles published yet.</p>
+  {% endfor %}
+
+  {% if paginator.total_pages > 1 %}
+  <nav class="pager" aria-label="Pagination">
+    {% if paginator.prev_url %}<a class="pager__link pager__link--prev" href="{{ url_for(paginator.prev_url) }}" rel="prev">← Newer articles</a>{% else %}<span></span>{% endif %}
+    {% if paginator.next_url %}<a class="pager__link pager__link--next" href="{{ url_for(paginator.next_url) }}" rel="next">Older articles →</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}

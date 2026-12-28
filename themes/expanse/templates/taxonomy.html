@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block body_class %}taxonomy{% endblock %}
+{% block content %}
+<header class="page-head">
+  <p class="kicker">Transponder codes</p>
+  <h1 class="page-head__title">{{ taxonomy.label }}</h1>
+  <p class="page-head__lede">{{ taxonomy.terms | length }} {{ taxonomy.label | lower }}, sorted by how often they come up.</p>
+</header>
+{% set top = taxonomy.by_count[0].count if taxonomy.terms else 1 %}
+<ul class="term-grid">
+  {% for term in taxonomy.by_count if term.count %}
+  <li>
+    <a href="{{ url_for(term.url) }}">
+      <span class="term-grid__name">{{ term.name }}</span>
+      <span class="term-grid__count">{{ term.count }}</span>
+      <span class="term-grid__bar" style="--fill: {{ (term.count / top * 100) | round(1) }}%" aria-hidden="true"></span>
+    </a>
+  </li>
+  {% else %}
+  <li class="empty">No {{ taxonomy.label | lower }} yet. Add <code>tags: [python, homelab]</code> to a post's front matter.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

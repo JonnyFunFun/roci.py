@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import log_entry, section_label %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+{% if paginator.page == 1 %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__copy">
+    <p class="kicker"><span class="kicker__dot" aria-hidden="true"></span><span>Incoming transmission · {{ site.author.name }}</span></p>
+    <h1 id="hero-title" class="hero__title">Oye, kopeng.</h1>
+    <p class="hero__lede">
+      I'm Jonathan — <strong>JonnyFunFun</strong> to most of the internet. I write about programming,
+      engineering, cybersecurity and automation, plus the occasional rant and whatever I'm playing this week.
+    </p>
+    <p class="hero__actions">
+      <a class="btn btn--primary" href="{{ url_for('/archive/') }}">Read the log</a>
+      <a class="btn" href="{{ url_for('/about/') }}">About me</a>
+    </p>
+    {% set tagcount = site.taxonomies.tags.terms | length if site.taxonomies.tags else 0 %}
+    <p class="telemetry">
+      <span><b>{{ site.posts | length }}</b> log entries</span>
+      {% if site.posts %}<span>last burn <b>{{ site.posts[0].date | date('%Y.%m.%d') }}</b></span>{% endif %}
+      <span><b>{{ tagcount }}</b> tags</span>
+    </p>
+  </div>
+
+  <figure class="reticle" aria-label="Cartoon portrait of {{ site.author.name }}">
+    <svg class="reticle__frame" viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="186" class="r-ring"/>
+      <circle cx="200" cy="200" r="170" class="r-ring r-ring--dash"/>
+      <g class="r-ticks">
+        {% for i in range(72) %}
+        <line x1="200" y1="6" x2="200" y2="{{ 20 if i % 6 == 0 else 13 }}" transform="rotate({{ i * 5 }} 200 200)"/>
+        {% endfor %}
+      </g>
+      <path class="r-bracket" d="M40 90 V40 H90 M310 40 H360 V90 M360 310 V360 H310 M90 360 H40 V310"/>
+      <path class="r-arc" d="M 63 120 A 160 160 0 0 1 120 63"/>
+      <path class="r-arc" d="M 337 280 A 160 160 0 0 1 280 337"/>
+    </svg>
+    <picture>
+      <source srcset="{{ url_for('/img/avatar-640.webp') }}" type="image/webp">
+      <img class="reticle__img" src="{{ url_for('/img/avatar-640.png') }}" width="640" height="640"
+           alt="Cartoon portrait of {{ site.author.name }}: long brown hair, beard, rectangular glasses.">
+    </picture>
+    <figcaption class="reticle__readout" aria-hidden="true">
+      <span>Contact: human <i>(mostly)</i></span>
+      <span>Status: caffeinated</span>
+    </figcaption>
+  </figure>
+</section>
+{% endif %}
+
+<section class="feed" aria-labelledby="feed-label">
+  <div id="feed-label">
+    {{ section_label("Latest transmissions" if paginator.page == 1 else "Log entries", "page " ~ paginator.page ~ " of " ~ paginator.total_pages if paginator.total_pages > 1 else "") }}
+  </div>
+  {% for post in paginator.posts %}
+    {{ log_entry(post) }}
+  {% else %}
+    <p class="empty">No transmissions yet. Run <code>python roci.py new post "Hello, Beltalowda"</code> to log the first one.</p>
+  {% endfor %}
+
+  {% if paginator.total_pages > 1 %}
+  <nav class="pager" aria-label="Pagination">
+    {% if paginator.prev_url %}<a class="btn" href="{{ url_for(paginator.prev_url) }}" rel="prev">← Newer entries</a>{% else %}<span></span>{% endif %}
+    {% if paginator.next_url %}<a class="btn" href="{{ url_for(paginator.next_url) }}" rel="next">Older entries →</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}

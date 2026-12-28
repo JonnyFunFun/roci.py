@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import log_entry, section_label %}
+{% block title %}Ship's log · {{ site.title }}{% endblock %}
+{% block body_class %}archive{% endblock %}
+{% block content %}
+<header class="page-head">
+  <p class="kicker">Archive</p>
+  <h1 class="page-head__title">Ship's log</h1>
+  <p class="page-head__lede">Every entry, newest first. {{ site.posts | length }} so far.</p>
+</header>
+
+{% for year, posts in site.posts | groupby("year") | reverse %}
+<section class="year-block">
+  {{ section_label(year, posts | length ~ (" entry" if posts | length == 1 else " entries")) }}
+  {% for post in posts %}{{ log_entry(post, show_summary=false) }}{% endfor %}
+</section>
+{% else %}
+<p class="empty">The log is empty. Your first post will show up here.</p>
+{% endfor %}
+{% endblock %}

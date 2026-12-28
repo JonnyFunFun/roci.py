@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import post_entry, section_label %}
+{% block title %}Archive [ls -la] · {{ site.title }}{% endblock %}
+{% block body_class %}archive{% endblock %}
+{% block content %}
+<header class="term-page-head">
+  <div class="term-prompt-line">
+    <span class="term-prompt-user">user@roci</span>:<span class="term-prompt-dir">~/archive</span><span class="term-prompt-sym">$</span> <span class="term-prompt-cmd">ls -la --time-style=iso</span>
+  </div>
+  <h1 class="term-page-head__title">ARCHIVE_INDEX</h1>
+  <p class="term-page-head__lede">total {{ site.posts | length }} entries indexed in storage</p>
+</header>
+
+{% for year, posts in site.posts | groupby("year") | reverse %}
+<section class="term-year-block">
+  {{ section_label("YEAR_" ~ year, posts | length ~ " entries") }}
+  {% for post in posts %}{{ post_entry(post, show_summary=false) }}{% endfor %}
+</section>
+{% else %}
+<p class="empty">&gt; Archive is empty. No files discovered.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import post_entry, section_label %}
+{% block body_class %}home{% endblock %}
+{% block content %}
+{% if paginator.page == 1 %}
+<section class="term-hero" aria-labelledby="term-hero-title">
+  <div class="term-prompt-line">
+    <span class="term-prompt-user">{{ site.author.name | slugify or 'user' }}@roci</span>:<span class="term-prompt-dir">~</span><span class="term-prompt-sym">$</span> <span class="term-prompt-cmd">whoami --verbose</span>
+  </div>
+  <div class="term-hero-output">
+    <h1 id="term-hero-title" class="term-hero-title">{{ site.title }}</h1>
+    {% if site.description %}
+    <p class="term-hero-desc">{{ site.description }}</p>
+    {% endif %}
+    <p class="term-sysinfo">
+      <span>[posts: {{ site.posts | length }}]</span>
+      <span>[tags: {{ site.taxonomies.tags.terms | length if site.taxonomies.tags else 0 }}]</span>
+      {% if site.posts %}<span>[last_commit: {{ site.posts[0].date | date('%Y-%m-%d') }}]</span>{% endif %}
+    </p>
+  </div>
+</section>
+{% endif %}
+
+<section class="term-feed" aria-labelledby="feed-label">
+  <div id="feed-label">
+    {{ section_label("RECENT_POSTS" if paginator.page == 1 else "POST_LOGS", "PAGE " ~ paginator.page ~ "/" ~ paginator.total_pages if paginator.total_pages > 1 else "") }}
+  </div>
+  {% for post in paginator.posts %}
+    {{ post_entry(post) }}
+  {% else %}
+    <p class="empty">&gt; No logs found in repository. Execute <code>python roci.py new post "Title"</code> to generate first entry.</p>
+  {% endfor %}
+
+  {% if paginator.total_pages > 1 %}
+  <nav class="term-pager" aria-label="Pagination">
+    {% if paginator.prev_url %}<a class="term-pager-btn" href="{{ url_for(paginator.prev_url) }}" rel="prev">&lt;-- PREV_PAGE</a>{% else %}<span></span>{% endif %}
+    {% if paginator.next_url %}<a class="term-pager-btn" href="{{ url_for(paginator.next_url) }}" rel="next">NEXT_PAGE --&gt;</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>
+{% endblock %}

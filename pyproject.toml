@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roci-py"
+dynamic = ["version"]
+description = "A small, fast, Jekyll-ish static site generator."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+requires-python = ">=3.9"
+authors = [
+    { name = "Jonathan Enzinna", email = "hello@jonnyfunfun.ninja" },
+]
+keywords = [
+    "static-site-generator",
+    "ssg",
+    "jekyll",
+    "markdown",
+    "jinja2",
+    "roci",
+    "rocinante",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: WWW/HTTP :: Site Management",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+dependencies = [
+    "Jinja2>=3.1",
+    "markdown-it-py>=3.0",
+    "Pygments>=2.14",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+images = [
+    "Pillow>=10.0",
+]
+
+[project.scripts]
+roci = "roci:main"
+roci-py = "roci:main"
+
+[project.urls]
+Homepage = "https://github.com/JonnyFunFun/roci.py"
+Documentation = "https://github.com/JonnyFunFun/roci.py/wiki"
+Repository = "https://github.com/JonnyFunFun/roci.py"
+Issues = "https://github.com/JonnyFunFun/roci.py/issues"
+
+[tool.setuptools]
+py-modules = ["roci"]
+
+[tool.setuptools.dynamic]
+version = { attr = "roci.__version__" }

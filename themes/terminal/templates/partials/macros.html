@@ -1,0 +1,28 @@
+{% macro tag_list(terms, cls="term-tags") %}
+{% if terms %}
+<ul class="{{ cls }}" aria-label="Tags">
+  {% for t in terms %}<li><a href="{{ url_for(t.url) }}">[{{ t.name }}]</a></li>{% endfor %}
+</ul>
+{% endif %}
+{% endmacro %}
+
+{% macro post_entry(post, show_summary=true) %}
+<article class="term-entry">
+  <div class="term-entry__header">
+    <span class="term-prompt">$ cat</span>
+    <span class="term-entry__path">posts/{{ post.date | date('%Y/%m/%d') }}/{{ post.slug or 'entry' }}.md</span>
+    <time class="term-entry__date" datetime="{{ post.date | isodate }}">{{ post.date | date('%Y-%m-%d') }}</time>
+    <span class="term-entry__reading">{{ post.reading_time }}m</span>
+  </div>
+  <h2 class="term-entry__title"><a href="{{ url_for(post.url) }}">&gt; {{ post.title }}</a></h2>
+  {% if show_summary and post.summary %}<p class="term-entry__summary">{{ post.summary }}</p>{% endif %}
+  {{ tag_list(post.tags, "term-entry__tags term-tags") }}
+</article>
+{% endmacro %}
+
+{% macro section_label(text, extra="") %}
+<div class="term-section-label">
+  <h2 class="term-section-label__title"># {{ text }}</h2>
+  {% if extra %}<span class="term-section-label__extra">({{ extra }})</span>{% endif %}
+</div>
+{% endmacro %}

@@ -1,0 +1,8 @@
+- { text: "Simplicity is prerequisite for reliability.", who: "Edsger W. Dijkstra", from: "EWD498" }
+- { text: "The purpose of abstraction is not to be vague, but to create a new semantic level in which one can be absolutely precise.", who: "Edsger W. Dijkstra", from: "The Humble Programmer" }
+- { text: "Premature optimization is the root of all evil.", who: "Donald Knuth", from: "Structured Programming with go to Statements" }
+- { text: "Programs must be written for people to read, and only incidentally for machines to execute.", who: "Harold Abelson", from: "SICP" }
+- { text: "Make it work, make it right, make it fast.", who: "Kent Beck", from: "Extreme Programming Explained" }
+- { text: "Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.", who: "Antoine de Saint-Exupéry", from: "Airman's Odyssey" }
+- { text: "The single biggest problem in communication is the illusion that it has taken place.", who: "George Bernard Shaw", from: "Leadership Insights" }
+- { text: "In matters of style, swim with the current; in matters of principle, stand like a rock.", who: "Thomas Jefferson", from: "Writings" }

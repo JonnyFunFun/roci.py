@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import tag_list %}
+{% block body_class %}post{% endblock %}
+{% block progress %}
+<div class="plume" aria-hidden="true"><div class="plume__burn" data-plume></div></div>
+{% endblock %}
+{% block content %}
+{% set show_toc = page.toc | length >= 3 and page.meta.toc is not false %}
+<article class="article{% if show_toc %} article--with-toc{% endif %}">
+  <header class="article__head">
+    <p class="kicker">
+      <a href="{{ url_for('/archive/') }}">Log entry</a>
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ page.date | isodate }}">{{ page.date | date('%Y.%m.%d') }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{{ page.reading_time }} min burn</span>
+    </p>
+    <h1 class="article__title">{{ page.title }}</h1>
+    {% if page.meta.subtitle %}<p class="article__subtitle">{{ page.meta.subtitle }}</p>{% endif %}
+    {% if page.updated %}<p class="article__updated">Course corrected <time datetime="{{ page.updated | isodate }}">{{ page.updated | date('%Y.%m.%d') }}</time></p>{% endif %}
+    {{ tag_list(page.tags) }}
+  </header>
+
+  {% if page.meta.cover %}
+  <figure class="article__cover">
+    {% set c = page.meta.cover | string %}
+    <img src="{{ url_for(c) if c.startswith('/') else c }}" alt="{{ page.meta.cover_alt or '' }}">
+  </figure>
+  {% endif %}
+
+  {% if show_toc %}
+  <nav class="toc" aria-label="On this page">
+    <p class="toc__label">Nav plot</p>
+    <ol>
+      {% for h in page.toc if h.level in (2, 3) %}
+      <li class="toc__l{{ h.level }}"><a href="#{{ h.id }}">{{ h.text }}</a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+
+  <div class="prose">
+    {{ page.content | safe }}
+  </div>
+
+  <footer class="article__foot">
+    <p class="end-tx" aria-hidden="true">End transmission<span class="cursor"></span></p>
+    <div class="byline">
+      <img src="{{ url_for('/img/avatar-128.png') }}" alt="" width="56" height="56">
+      <p>Written by <a href="{{ url_for('/about/') }}">{{ site.author.name }}</a> — engineer, tinkerer and
+      professional pusher of buttons. Questions or corrections? Hail me on any channel listed on the about page.</p>
+    </div>
+    {% if page.older or page.newer %}
+    <nav class="adjacent" aria-label="More posts">
+      {% if page.older %}<a class="adjacent__link" href="{{ url_for(page.older.url) }}" rel="prev"><span>Previous entry</span>{{ page.older.title }}</a>{% else %}<span></span>{% endif %}
+      {% if page.newer %}<a class="adjacent__link adjacent__link--next" href="{{ url_for(page.newer.url) }}" rel="next"><span>Next entry</span>{{ page.newer.title }}</a>{% endif %}
+    </nav>
+    {% endif %}
+  </footer>
+</article>
+{% endblock %}

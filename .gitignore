@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+_site/
+_site.building/
+_site.old/
+.roci/
+.idea/
+build/
+dist/
+*.egg-info/

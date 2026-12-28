@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% set doc_title = (page.title ~ " · " ~ site.title) if page.title else (site.title ~ " — " ~ site.author.name) %}
+  {% set doc_desc = page.summary or site.description %}
+  {% set doc_image = abs_url(page.image or "/img/social-card.png") %}
+  <title>{% block title %}{{ doc_title }}{% endblock %}</title>
+  <meta name="description" content="{{ doc_desc }}">
+  <meta name="author" content="{{ site.author.name }}">
+  <meta name="generator" content="Rocinante {{ site.version }}">
+  <meta name="theme-color" content="#0b0e1f">
+  <link rel="canonical" href="{{ abs_url(url) }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ url_for(site.feed.path) }}">
+  <link rel="icon" href="{{ url_for('/favicon.ico') }}" sizes="any">
+  <link rel="icon" type="image/png" href="{{ url_for('/img/favicon-32.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('/apple-touch-icon.png') }}">
+
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ page.title or site.title }}">
+  <meta property="og:description" content="{{ doc_desc }}">
+  <meta property="og:url" content="{{ abs_url(url) }}">
+  <meta property="og:image" content="{{ doc_image }}">
+  <meta property="og:type" content="{{ 'article' if page.kind == 'post' else 'website' }}">
+  {% if page.kind == 'post' %}
+  <meta property="article:published_time" content="{{ page.date | isodate }}">
+  {% for t in page.tags %}<meta property="article:tag" content="{{ t.name }}">{% endfor %}
+  {% endif %}
+  <meta name="twitter:card" content="summary_large_image">
+
+  {% if site.fonts_url %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="{{ site.fonts_url }}">
+  {% endif %}
+  <link rel="stylesheet" href="{{ asset_url('assets/css/main.css') }}">
+  <link rel="stylesheet" href="{{ asset_url('assets/css/highlight.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% block progress %}{% endblock %}
+
+  <div class="status-strip" role="presentation">
+    <div class="wrap status-strip__inner">
+      <span class="status-strip__ship"><span class="led" aria-hidden="true"></span><span data-alert-label>Tightbeam nominal</span></span>
+      <span class="status-strip__time">
+        <span class="hide-sm">Ship time</span> <time data-shiptime>--:--:--</time> UTC
+        <span class="sep" aria-hidden="true">·</span>
+        <span title="TNG-era stardate formula. Yes, it's negative — we're early.">Stardate <span data-stardate>-------.--</span></span>
+      </span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="wrap masthead__inner">
+      <a class="wordmark" href="{{ url_for('/') }}" aria-label="{{ site.title }} — home">
+        <picture>
+          <source srcset="{{ url_for('/img/avatar-128.webp') }}" type="image/webp">
+          <img class="wordmark__avatar" src="{{ url_for('/img/avatar-128.png') }}" alt="" width="44" height="44">
+        </picture>
+        <span class="wordmark__text">JonnyFunFun<span class="wordmark__tld">.ninja</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        {% for item in site.nav %}
+        {% set active = (url == item.url) or (item.url != '/' and url.startswith(item.url)) or (item.url == '/archive/' and page.kind == 'post') %}
+        <a href="{{ url_for(item.url) }}"{% if active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+        <a class="nav__feed" href="{{ url_for(site.feed.path) }}" title="Atom feed">RSS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% set q = site.data.quotes | pick(url) %}
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      {% if q %}
+      <figure class="footer__quote">
+        <blockquote>{{ q.text }}</blockquote>
+        <figcaption>— {{ q.who }}, <cite>{{ q.from }}</cite></figcaption>
+      </figure>
+      {% endif %}
+      <div class="footer__meta">
+        <p>© {{ site.build_time.year }} {{ site.author.name }}. Taki for reading, kopeng.</p>
+        <p class="footer__links">
+          {% for name, href in (site.social or {}).items() if href %}<a href="{{ href }}" rel="me noopener">{{ name | capitalize }}</a>{% endfor %}
+          <a href="{{ url_for(site.feed.path) }}">Atom feed</a>
+          <a href="{{ url_for('/sitemap.xml') }}">Sitemap</a>
+        </p>
+        <p class="footer__built">Built with Rocinante {{ site.version }}, a legitimate salvage. Remember the Cant.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="{{ asset_url('assets/js/main.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

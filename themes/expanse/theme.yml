@@ -1,0 +1,16 @@
+# Defaults supplied by the Expanse theme. site.yml overrides any of these.
+highlight_style: github-dark
+
+alerts:
+  note: Comms
+  tip: Pro tip
+  important: Priority traffic
+  warning: Yellow alert
+  caution: Red alert
+
+special_pages:
+  /archive/: archive.html
+  /search/: search.html
+  /404.html: 404.html
+
+fonts_url: https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=Michroma&display=swap

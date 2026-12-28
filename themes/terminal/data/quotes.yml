@@ -1,0 +1,8 @@
+- { text: "There are only two hard things in Computer Science: cache invalidation and naming things.", who: "Phil Karlton", from: "Folklore" }
+- { text: "Talk is cheap. Show me the code.", who: "Linus Torvalds", from: "Linux Kernel Mailing List" }
+- { text: "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.", who: "Martin Fowler", from: "Refactoring" }
+- { text: "UNIX is simple. It just takes a genius to understand its simplicity.", who: "Dennis Ritchie", from: "Bell Labs" }
+- { text: "It's not a bug – it's an undocumented feature.", who: "Anonymous hacker", from: "Jargon File" }
+- { text: "First, solve the problem. Then, write the code.", who: "John Johnson", from: "Proverbs" }
+- { text: "Stay hungry, stay foolish.", who: "Whole Earth Catalog", from: "Final Issue" }
+- { text: "Everything is a file until proven otherwise.", who: "Unix Philosophy", from: "Bell Labs" }

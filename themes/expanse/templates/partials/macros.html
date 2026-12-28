@@ -1,0 +1,25 @@
+{% macro tag_list(terms, cls="tags") %}
+{% if terms %}
+<ul class="{{ cls }}" aria-label="Tags">
+  {% for t in terms %}<li><a href="{{ url_for(t.url) }}">{{ t.name }}</a></li>{% endfor %}
+</ul>
+{% endif %}
+{% endmacro %}
+
+{% macro log_entry(post, show_summary=true) %}
+<article class="log-entry">
+  <div class="log-entry__stamp">
+    <time datetime="{{ post.date | isodate }}">{{ post.date | date('%Y.%m.%d') }}</time>
+    <span class="log-entry__burn">{{ post.reading_time }} min burn</span>
+  </div>
+  <div class="log-entry__body">
+    <h3 class="log-entry__title"><a href="{{ url_for(post.url) }}">{{ post.title }}</a></h3>
+    {% if show_summary and post.summary %}<p class="log-entry__summary">{{ post.summary }}</p>{% endif %}
+    {{ tag_list(post.tags) }}
+  </div>
+</article>
+{% endmacro %}
+
+{% macro section_label(text, extra="") %}
+<h2 class="section-label"><span>{{ text }}</span>{% if extra %}<span class="section-label__extra">{{ extra }}</span>{% endif %}</h2>
+{% endmacro %}

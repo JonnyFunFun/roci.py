@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import tag_list %}
+{% block body_class %}post{% endblock %}
+{% block content %}
+{% set show_toc = page.toc | length >= 3 and page.meta.toc is not false %}
+<article class="term-article{% if show_toc %} term-article--with-toc{% endif %}">
+  <header class="term-article__head">
+    <div class="term-prompt-line">
+      <span class="term-prompt-user">user@roci</span>:<span class="term-prompt-dir">~/posts</span><span class="term-prompt-sym">$</span> <span class="term-prompt-cmd">view --file {{ page.slug or 'post' }}.md</span>
+    </div>
+    <div class="term-meta-box">
+      <div class="term-meta-row"><span class="term-meta-key">TITLE:</span> <span class="term-meta-val">{{ page.title }}</span></div>
+      <div class="term-meta-row"><span class="term-meta-key">DATE:</span> <time datetime="{{ page.date | isodate }}">{{ page.date | date('%Y-%m-%d %H:%M') }}</time></div>
+      <div class="term-meta-row"><span class="term-meta-key">READ_TIME:</span> <span>{{ page.reading_time }} min ({{ page.words }} words)</span></div>
+      {% if page.updated %}
+      <div class="term-meta-row"><span class="term-meta-key">MODIFIED:</span> <time datetime="{{ page.updated | isodate }}">{{ page.updated | date('%Y-%m-%d %H:%M') }}</time></div>
+      {% endif %}
+      {% if page.tags %}
+      <div class="term-meta-row"><span class="term-meta-key">TAGS:</span> {{ tag_list(page.tags) }}</div>
+      {% endif %}
+    </div>
+    <h1 class="term-article__title">{{ page.title }}</h1>
+    {% if page.meta.subtitle %}<p class="term-article__subtitle">// {{ page.meta.subtitle }}</p>{% endif %}
+  </header>
+
+  {% if page.meta.cover %}
+  <figure class="term-article__cover">
+    {% set c = page.meta.cover | string %}
+    <img src="{{ url_for(c) if c.startswith('/') else c }}" alt="{{ page.meta.cover_alt or '' }}">
+  </figure>
+  {% endif %}
+
+  {% if show_toc %}
+  <nav class="term-toc" aria-label="Table of Contents">
+    <p class="term-toc__label">[TABLE_OF_CONTENTS]</p>
+    <ol>
+      {% for h in page.toc if h.level in (2, 3) %}
+      <li class="term-toc__l{{ h.level }}"><a href="#{{ h.id }}">&gt; {{ h.text }}</a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+  {% endif %}
+
+  <div class="prose">
+    {{ page.content | safe }}
+  </div>
+
+  <footer class="term-article__foot">
+    <div class="term-eof">--------------------------- [EOF: {{ page.slug or 'post' }}.md] ---------------------------</div>
+    {% if page.older or page.newer %}
+    <nav class="term-adjacent" aria-label="Adjacent Posts">
+      {% if page.older %}<a class="term-adjacent__link" href="{{ url_for(page.older.url) }}" rel="prev"><span class="term-prompt">&lt;-- PREV</span> {{ page.older.title }}</a>{% else %}<span></span>{% endif %}
+      {% if page.newer %}<a class="term-adjacent__link term-adjacent__link--next" href="{{ url_for(page.newer.url) }}" rel="next"><span class="term-prompt">NEXT --&gt;</span> {{ page.newer.title }}</a>{% endif %}
+    </nav>
+    {% endif %}
+  </footer>
+</article>
+{% endblock %}

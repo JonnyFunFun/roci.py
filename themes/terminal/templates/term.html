@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import post_entry %}
+{% block title %}[{{ term.name }}] · {{ site.title }}{% endblock %}
+{% block body_class %}term{% endblock %}
+{% block content %}
+<header class="term-page-head">
+  <div class="term-prompt-line">
+    <span class="term-prompt-user">user@roci</span>:<span class="term-prompt-dir">~/tags</span><span class="term-prompt-sym">$</span> <span class="term-prompt-cmd">grep -r "#{{ term.name }}" posts/</span>
+  </div>
+  <p class="term-kicker"><a href="{{ url_for(taxonomy.url) }}">&lt;-- BACK_TO_{{ taxonomy.label | upper }}</a></p>
+  <h1 class="term-page-head__title">TAG: [{{ term.name }}]</h1>
+  <p class="term-page-head__lede">Found {{ term.count }} matched {{ "record" if term.count == 1 else "records" }}.</p>
+</header>
+<section class="term-feed">
+  {% for post in term.posts %}{{ post_entry(post) }}{% endfor %}
+</section>
+{% endblock %}

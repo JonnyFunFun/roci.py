@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import post_entry, section_label %}
+{% block title %}Archive · {{ site.title }}{% endblock %}
+{% block body_class %}archive{% endblock %}
+{% block content %}
+<header class="page-head">
+  <h1 class="page-head__title">Archive</h1>
+  <p class="page-head__lede">{{ site.posts | length }} {{ "article" if site.posts | length == 1 else "articles" }} published in total.</p>
+</header>
+
+{% for year, posts in site.posts | groupby("year") | reverse %}
+<section class="year-block">
+  {{ section_label(year, posts | length ~ (" article" if posts | length == 1 else " articles")) }}
+  {% for post in posts %}{{ post_entry(post, show_summary=false) }}{% endfor %}
+</section>
+{% else %}
+<p class="empty">No articles found in archive.</p>
+{% endfor %}
+{% endblock %}
