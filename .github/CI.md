@@ -2,7 +2,7 @@
 
 | Workflow | Runs on | Does |
 | --- | --- | --- |
-| `tests.yml` | every push and pull request | Application tests on Python 3.9, 3.12, and 3.14 |
+| `tests.yml` | every push and pull request | Application tests on Python 3.12 and 3.14 |
 | `documentation.yml` | changes to docs or CI scripts, or manually | Validates `docs/`; publishes it to the wiki from the default branch |
 | `release.yml` | pushes and pull requests to `master`, or manually | Builds binaries; from `master`, publishes to PyPI and GitHub Releases |
 

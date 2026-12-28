@@ -1248,6 +1248,10 @@ def cmd_deploy(args) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     """Main CLI entry point configuring argument parsers and delegating to subcommands."""
+    # Redirected output on Windows defaults to a legacy code page that lacks our status symbols.
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="backslashreplace")
     parser = argparse.ArgumentParser(prog="roci", description="Rocinante — a legitimate-salvage static site generator.")
     parser.add_argument("--version", action="version", version=f"Rocinante {__version__}")
     parser.add_argument("--root", default=".", help="site root (default: current directory)")

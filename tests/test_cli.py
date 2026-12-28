@@ -1,4 +1,5 @@
 import json
+import os
 import shlex
 import subprocess
 import sys
@@ -11,6 +12,18 @@ from tests.support import PROJECT, SiteTestCase
 
 
 class CommandTests(SiteTestCase):
+    def test_redirected_output_is_utf8_under_a_legacy_code_page(self):
+        self.document("content/about.md", title="About")
+        env = dict(os.environ, PYTHONIOENCODING="cp1252")
+        for args, expected in ((["--help"], "\u2014"), (["build"], "\u25b8")):
+            with self.subTest(args=args):
+                result = subprocess.run(
+                    [sys.executable, str(PROJECT / "roci.py"), "--root", str(self.root), *args],
+                    env=env, capture_output=True, timeout=120,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn(expected, result.stdout.decode("utf-8"))
+
     def test_new_bundle_is_a_draft_with_tags_and_refuses_overwrite(self):
         status, stdout, stderr = self.cli("new", "post", "Photo journal", "--bundle", "--tags", "space, python")
         self.assertEqual(status, 0, stderr)
